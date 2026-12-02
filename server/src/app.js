@@ -4,6 +4,8 @@ import morgan from 'morgan';
 import { config } from './config.js';
 import healthRouter from './routes/health.js';
 import tasksRouter from './routes/tasks.js';
+import tagsRouter from './routes/tags.js';
+import optionsRouter from './routes/options.js';
 import { notFound, errorHandler } from './middleware/errors.js';
 
 // Builds the Express app. Kept separate from server.js so tests can use it
@@ -19,6 +21,8 @@ export function createApp() {
 
   app.use('/health', healthRouter);
   app.use('/tasks', tasksRouter);
+  app.use('/tags', tagsRouter);
+  app.use('/options', optionsRouter);
 
   app.use(notFound);
   app.use(errorHandler);
