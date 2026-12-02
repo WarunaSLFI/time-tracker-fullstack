@@ -1,0 +1,42 @@
+# Project context
+
+## What this is
+A full-stack time tracker. Users create tasks and tags, start and stop timers,
+and see how much time they spent. Built as a portfolio project.
+
+## Origin
+The React client started as my frontend for the TAMK course
+5G00DM05-3012 Full Stack Web Development. The course provided a ready-made
+server. This project replaces that server with my own backend and database.
+
+## Stack
+- Client: React 19, React Router, Vite (`/client`)
+- Server: Node.js, Express 5, PostgreSQL with `pg` (`/server`)
+- Tests: Jest + Supertest
+- Tooling: Docker Compose, GitHub Actions
+
+## Key decisions
+- The server keeps the same API contract as the course server, so the client
+  works unchanged. Contract: `docs/API.md`.
+- `tasks.tags` stays a comma-separated string (`"1,4"`) to match the client.
+  A join table would be cleaner; possible later improvement.
+- All SQL is parameterized. Secrets live only in `.env`.
+
+## Workflow
+- `main` is always working code.
+- One feature branch per piece of work, merged with a pull request.
+- Conventional Commits, small and focused.
+
+## Status
+- [x] Phase 1: project setup, docs, API contract
+- [ ] Phase 2: hello server
+- [ ] Phase 3: database
+- [ ] Phase 4: tasks API
+- [ ] Phase 5: tags + options API
+- [ ] Phase 6: timestamps API
+- [ ] Phase 7: connect client
+- [ ] Phase 8: validation + errors
+- [ ] Phase 9: tests
+- [ ] Phase 10: Docker
+- [ ] Phase 11: CI
+- [ ] Phase 12: README + deploy
