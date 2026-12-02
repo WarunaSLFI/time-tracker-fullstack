@@ -1,8 +1,103 @@
 # Time Tracker
 
-A full-stack web app for tracking the time spent on tasks.
+[![CI](https://github.com/WarunaSLFI/time-tracker-fullstack/actions/workflows/ci.yml/badge.svg)](https://github.com/WarunaSLFI/time-tracker-fullstack/actions/workflows/ci.yml)
 
-- **Client:** React 19 + Vite
-- **Server:** Node.js + Express + PostgreSQL
+A full-stack web app for tracking where your time goes. Create tasks, group
+them with tags, start and stop timers, and see your time per task, per tag and
+per day.
 
-> Work in progress. Setup instructions coming soon.
+![Tasks view](docs/screenshots/tasks.png)
+
+## Features
+
+- **Tasks and tags:** add, rename, delete, filter by tags, reorder by drag and drop
+- **Timers:** start and stop tasks; optional mode where only one task runs at a time
+- **Summary:** active time per task and per tag for any period
+- **Intervals:** view and edit the start/stop times of a task
+- **Chart:** daily active time of a task as a bar chart
+- **Settings:** light, dark and high-contrast themes, saved on the server
+- Keyboard accessible
+
+| Summary | Chart |
+| --- | --- |
+| ![Summary view](docs/screenshots/summary.png) | ![Chart view](docs/screenshots/chart.png) |
+
+## Tech stack
+
+| Part     | Tech                                                  |
+| -------- | ----------------------------------------------------- |
+| Client   | React 19, React Router, Vite                          |
+| Server   | Node.js, Express 5, zod validation                    |
+| Database | PostgreSQL 17 (`pg`, parameterized SQL)               |
+| Tests    | Jest + Supertest (36 API tests, separate test DB)     |
+| DevOps   | Docker, Docker Compose, GitHub Actions CI             |
+
+## Architecture
+
+```
+React client  ──HTTP/JSON──▶  Express REST API  ──SQL──▶  PostgreSQL
+ (client/)                     (server/)                   (Docker)
+```
+
+The server is split into layers, so each file has one job:
+
+```
+server/src/
+  routes/       which URL goes where
+  middleware/   validation, 404 and error handling
+  controllers/  read the request, send the response
+  services/     database queries
+  validation/   zod schemas for request bodies
+```
+
+The full API is documented in [docs/API.md](docs/API.md).
+
+## Run it
+
+You need **Node.js 22+** and **Docker**.
+
+### Option 1: everything in Docker
+
+```bash
+docker compose --profile full up --build
+```
+
+Open http://localhost:8080
+
+### Option 2: local development
+
+```bash
+cp .env.example .env
+docker compose up -d          # starts PostgreSQL on port 5433
+
+cd server
+npm install
+npm run db:init               # creates tables and sample data
+npm run dev                   # API on http://localhost:3010
+
+cd ../client
+npm install
+npm run dev                   # app on http://localhost:5173
+```
+
+### Tests
+
+```bash
+cd server
+npm test                      # or: npm run test:coverage
+```
+
+Tests run against a separate `time_tracker_test` database, which is reset
+before every test.
+
+## Background
+
+The React client started as my frontend for the *Full Stack Web Development*
+course at TAMK, where the course provided a ready-made server. I then built
+my own backend for it: a new Express API with PostgreSQL, input validation,
+automated tests, Docker and CI, while keeping the same API contract so the
+client works unchanged.
+
+## Author
+
+**Waruna Bandara Rathnamalala** · [GitHub](https://github.com/WarunaSLFI)
