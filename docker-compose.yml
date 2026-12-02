@@ -1,3 +1,7 @@
+# Local development:   docker compose up -d          (database only)
+# Whole app in Docker: docker compose --profile full up --build
+#                      then open http://localhost:8080
+
 services:
   db:
     image: postgres:17-alpine
@@ -9,12 +13,39 @@ services:
       - "5433:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
-      - ./server/db/create-test-db.sql:/docker-entrypoint-initdb.d/create-test-db.sql:ro
+      # These run once, when the database is created for the first time
+      - ./server/db/create-test-db.sql:/docker-entrypoint-initdb.d/00-create-test-db.sql:ro
+      - ./server/db/schema.sql:/docker-entrypoint-initdb.d/10-schema.sql:ro
+      - ./server/db/seed.sql:/docker-entrypoint-initdb.d/20-seed.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d time_tracker"]
       interval: 5s
       timeout: 3s
       retries: 10
+
+  server:
+    profiles: ["full"]
+    build: ./server
+    environment:
+      PORT: 3010
+      DATABASE_URL: postgres://postgres:postgres@db:5432/time_tracker
+      CORS_ORIGIN: http://localhost:8080
+    ports:
+      - "3010:3010"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  client:
+    profiles: ["full"]
+    build:
+      context: ./client
+      args:
+        VITE_API_URL: http://localhost:3010
+    ports:
+      - "8080:80"
+    depends_on:
+      - server
 
 volumes:
   db-data:
