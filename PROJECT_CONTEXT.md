@@ -29,7 +29,7 @@ server. This project replaces that server with my own backend and database.
 
 ## Status
 - [x] Phase 1: project setup, docs, API contract
-- [ ] Phase 2: hello server
+- [x] Phase 2: hello server
 - [ ] Phase 3: database
 - [ ] Phase 4: tasks API
 - [ ] Phase 5: tags + options API
