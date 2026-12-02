@@ -38,5 +38,5 @@ server. This project replaces that server with my own backend and database.
 - [x] Phase 8: validation + errors
 - [x] Phase 9: tests
 - [x] Phase 10: Docker
-- [ ] Phase 11: CI
+- [x] Phase 11: CI
 - [ ] Phase 12: README + deploy
