@@ -7,7 +7,8 @@ describe('timestamps', () => {
   test('returns times in the client format', async () => {
     const res = await api.get('/timestamps/1');
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ id: 1, timestamp: '2026-12-01 09:00:00.000', task: 1, type: 0 });
+    expect(res.body).toMatchObject({ id: 1, task: 1, type: 0 });
+    expect(res.body.timestamp).toMatch(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3}$/);
   });
 
   test('records a start and keeps the milliseconds', async () => {
@@ -20,12 +21,14 @@ describe('timestamps', () => {
   test('lists the times of one task, oldest first', async () => {
     const res = await api.get('/timesfortask/1');
     expect(res.status).toBe(200);
-    expect(res.body.map((t) => t.type)).toEqual([0, 1]);
+    expect(res.body.map((t) => t.type)).toEqual([0, 1, 0, 1]);
+    const times = res.body.map((t) => t.timestamp);
+    expect([...times].sort()).toEqual(times);
   });
 
   test('filters the times of one task by type', async () => {
     const res = await api.get('/timesfortask/1/1');
-    expect(res.body).toHaveLength(1);
+    expect(res.body).toHaveLength(2);
     expect(res.body[0].type).toBe(1);
   });
 

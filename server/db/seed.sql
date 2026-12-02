@@ -1,4 +1,5 @@
 -- Sample data so the app has something to show on first start.
+-- Times are relative to "now", so the Summary and Chart pages always have data.
 
 INSERT INTO tags (name) VALUES
   ('school'),
@@ -12,15 +13,23 @@ INSERT INTO tasks (name, tags) VALUES
   ('Delivery shift', '2'),
   ('Gym', '4');
 
-INSERT INTO timestamps (timestamp, task, type) VALUES
-  ('2026-12-01 09:00:00.000', 1, 0),
-  ('2026-12-01 11:15:00.000', 1, 1),
-  ('2026-12-01 12:00:00.000', 3, 0),
-  ('2026-12-01 16:30:00.000', 3, 1),
-  ('2026-12-01 18:00:00.000', 4, 0),
-  ('2026-12-01 19:00:00.000', 4, 1),
-  ('2026-12-01 20:00:00.000', 2, 0),
-  ('2026-12-01 22:10:00.000', 2, 1);
+-- base = the current hour, e.g. 20:00 today
+WITH base AS (SELECT date_trunc('hour', LOCALTIMESTAMP) AS t)
+INSERT INTO timestamps (timestamp, task, type)
+SELECT t + offset_time, task, type
+FROM base, (VALUES
+  (INTERVAL '-30 hours',             1, 0),
+  (INTERVAL '-28 hours',             1, 1),
+  (INTERVAL '-26 hours',             3, 0),
+  (INTERVAL '-21 hours 30 minutes',  3, 1),
+  (INTERVAL '-6 hours',              1, 0),
+  (INTERVAL '-3 hours 45 minutes',   1, 1),
+  (INTERVAL '-3 hours',              4, 0),
+  (INTERVAL '-2 hours',              4, 1),
+  (INTERVAL '-1 hours 30 minutes',   2, 0),
+  (INTERVAL '-20 minutes',           2, 1)
+) AS v (offset_time, task, type)
+ORDER BY offset_time;
 
 INSERT INTO options (id, theme, alternative, own_textual_data) VALUES
   (1, 'default', 0, '');
