@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Simple stopwatch icon made for this application -->
+  <rect x="13" y="1" width="6" height="4" rx="1" fill="#1d4ed8"/>
+  <circle cx="16" cy="18" r="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M16 18 L16 10" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M16 18 L21 21" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+</svg>

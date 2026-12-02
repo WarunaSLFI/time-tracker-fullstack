@@ -1,0 +1,1440 @@
+/*
+ * Styles of the Time Tracker application.
+ *
+ * Colors are defined as custom properties for each theme (selected with the
+ * data-theme attribute of the <html> element). The application does not
+ * depend on the browser's light/dark preference: every color is set explicitly.
+ * All text colors meet the WCAG AA contrast requirements against their backgrounds.
+ */
+
+/* ---------- Themes ---------- */
+
+:root,
+:root[data-theme='default'] {
+  color-scheme: light;
+  --color-bg: #f2f6f5;
+  --color-surface: #ffffff;
+  --color-surface-alt: #e8efed;
+  --color-text: #15211f;
+  --color-text-muted: #485957;
+  --color-border: #cbd8d5;
+  --color-border-strong: #5c6e6b;
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-on-primary: #ffffff;
+  --color-link: #0f766e;
+  --color-focus: #c2410c;
+  --color-start: #0f766e;
+  --color-start-hover: #115e59;
+  --color-on-start: #ffffff;
+  --color-stop: #b91c1c;
+  --color-stop-hover: #991b1b;
+  --color-on-stop: #ffffff;
+  --color-danger: #b91c1c;
+  --color-active-bg: #e3f5f1;
+  --color-active-border: #0f766e;
+  --color-badge-active-bg: #0f766e;
+  --color-badge-active-text: #ffffff;
+  --color-badge-inactive-bg: #e2e8e7;
+  --color-badge-inactive-text: #33403e;
+  --color-tag-bg: #e3f5f1;
+  --color-tag-text: #134e4a;
+  --color-tag-border: #7cc4b8;
+  --color-tag-selected-bg: #0f766e;
+  --color-tag-selected-text: #ffffff;
+  --color-error-text: #b91c1c;
+  --color-error-bg: #fdecec;
+  --color-error-border: #b91c1c;
+  --color-on-error: #ffffff;
+  --color-info-bg: #e3f5f1;
+  --color-chart-bar: #0f766e;
+  --color-chart-bar-hover: #115e59;
+  --color-chart-grid: #cbd8d5;
+  --color-backdrop: rgb(0 0 0 / 55%);
+  --color-sidebar-bg: #0b3b3a;
+  --color-sidebar-text: #eaf5f3;
+  --color-sidebar-muted: #a9cbc5;
+  --color-sidebar-hover: #14524f;
+  --color-sidebar-current-bg: #d7f2ec;
+  --color-sidebar-current-text: #0b3b3a;
+  --color-sidebar-focus: #fdba74;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0e1514;
+  --color-surface: #172020;
+  --color-surface-alt: #212c2b;
+  --color-text: #e4eeec;
+  --color-text-muted: #a9bbb8;
+  --color-border: #33413f;
+  --color-border-strong: #7f928f;
+  --color-primary: #5eead4;
+  --color-primary-hover: #99f6e4;
+  --color-on-primary: #042f2e;
+  --color-link: #5eead4;
+  --color-focus: #fdba74;
+  --color-start: #5eead4;
+  --color-start-hover: #99f6e4;
+  --color-on-start: #042f2e;
+  --color-stop: #f87171;
+  --color-stop-hover: #fca5a5;
+  --color-on-stop: #2b0606;
+  --color-danger: #ff9b9b;
+  --color-active-bg: #10302c;
+  --color-active-border: #5eead4;
+  --color-badge-active-bg: #5eead4;
+  --color-badge-active-text: #042f2e;
+  --color-badge-inactive-bg: #313d3b;
+  --color-badge-inactive-text: #d9e4e2;
+  --color-tag-bg: #173a36;
+  --color-tag-text: #ccfbf1;
+  --color-tag-border: #2f7a70;
+  --color-tag-selected-bg: #5eead4;
+  --color-tag-selected-text: #042f2e;
+  --color-error-text: #ff9b9b;
+  --color-error-bg: #3a1717;
+  --color-error-border: #ff9b9b;
+  --color-on-error: #2b0606;
+  --color-info-bg: #12332f;
+  --color-chart-bar: #5eead4;
+  --color-chart-bar-hover: #99f6e4;
+  --color-chart-grid: #33413f;
+  --color-backdrop: rgb(0 0 0 / 70%);
+  --color-sidebar-bg: #091110;
+  --color-sidebar-text: #e4eeec;
+  --color-sidebar-muted: #9fb4b1;
+  --color-sidebar-hover: #16211f;
+  --color-sidebar-current-bg: #5eead4;
+  --color-sidebar-current-text: #042f2e;
+  --color-sidebar-focus: #fdba74;
+}
+
+:root[data-theme='contrast'] {
+  color-scheme: dark;
+  --color-bg: #000000;
+  --color-surface: #000000;
+  --color-surface-alt: #1a1a1a;
+  --color-text: #ffffff;
+  --color-text-muted: #e6e6e6;
+  --color-border: #ffffff;
+  --color-border-strong: #ffffff;
+  --color-primary: #ffd400;
+  --color-primary-hover: #ffe666;
+  --color-on-primary: #000000;
+  --color-link: #ffd400;
+  --color-focus: #00e5ff;
+  --color-start: #00e676;
+  --color-start-hover: #69f0ae;
+  --color-on-start: #000000;
+  --color-stop: #ff6b6b;
+  --color-stop-hover: #ff9e9e;
+  --color-on-stop: #000000;
+  --color-danger: #ff8080;
+  --color-active-bg: #00240f;
+  --color-active-border: #00e676;
+  --color-badge-active-bg: #00e676;
+  --color-badge-active-text: #000000;
+  --color-badge-inactive-bg: #ffffff;
+  --color-badge-inactive-text: #000000;
+  --color-tag-bg: #000000;
+  --color-tag-text: #ffffff;
+  --color-tag-border: #ffffff;
+  --color-tag-selected-bg: #ffd400;
+  --color-tag-selected-text: #000000;
+  --color-error-text: #ff8080;
+  --color-error-bg: #2a0000;
+  --color-error-border: #ff8080;
+  --color-on-error: #000000;
+  --color-info-bg: #001a33;
+  --color-chart-bar: #ffd400;
+  --color-chart-bar-hover: #ffe666;
+  --color-chart-grid: #808080;
+  --color-backdrop: rgb(0 0 0 / 80%);
+  --color-sidebar-bg: #000000;
+  --color-sidebar-text: #ffffff;
+  --color-sidebar-muted: #e6e6e6;
+  --color-sidebar-hover: #1a1a1a;
+  --color-sidebar-current-bg: #ffd400;
+  --color-sidebar-current-text: #000000;
+  --color-sidebar-focus: #00e5ff;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  /* No "bounce" past the ends of the page, which would show a light strip next to the dark sidebar. */
+  overscroll-behavior-y: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+#root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+a {
+  color: var(--color-link);
+}
+
+code,
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--color-surface-alt);
+  border-radius: 4px;
+  padding: 0.05rem 0.3rem;
+  overflow-wrap: anywhere;
+}
+
+kbd {
+  border: 1px solid var(--color-border-strong);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Legends are floated so that they behave like headings inside the panel. */
+legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+
+legend + * {
+  clear: both;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Elements focused only by script (e.g. headings after an action) need no visible outline for mouse users. */
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Layout ---------- */
+
+/*
+ * The application shell: on wide screens a fixed sidebar (application name and
+ * navigation) on the left and the content on the right; on narrow screens the
+ * sidebar becomes a bar at the top of the page.
+ */
+.app-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.content-inner {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+  border-radius: 6px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.app-sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  padding: 0.75rem 16px;
+  background: var(--color-sidebar-bg);
+  color: var(--color-sidebar-text);
+  border-bottom: 1px solid var(--color-border);
+  /* The focus ring must stand out against the dark sidebar too. */
+  --color-focus: var(--color-sidebar-focus);
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.app-title a {
+  color: var(--color-sidebar-text);
+  text-decoration: none;
+}
+
+.app-title a:hover {
+  text-decoration: underline;
+}
+
+.app-tagline,
+.app-sidebar-footer {
+  display: none;
+  margin: 0;
+  color: var(--color-sidebar-muted);
+  font-size: 0.875rem;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  color: var(--color-sidebar-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  background: var(--color-sidebar-hover);
+  text-decoration: underline;
+}
+
+.nav-link[aria-current='page'] {
+  background: var(--color-sidebar-current-bg);
+  color: var(--color-sidebar-current-text);
+}
+
+.app-main {
+  padding-top: 1.25rem;
+  padding-bottom: 2.5rem;
+}
+
+.app-main:focus {
+  outline: none;
+}
+
+/* Page heading row (e.g. the heading of the Tasks view with the task counts). */
+.page-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+/* ---------- Generic components ---------- */
+
+.lead {
+  max-width: 70ch;
+  color: var(--color-text-muted);
+  font-size: 1.0625rem;
+  margin-top: 0;
+}
+
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1rem 1.125rem;
+  margin: 0 0 1rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
+}
+
+.panel-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+/* A short accent bar in front of panel titles. */
+.panel-title::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 1em;
+  margin-right: 0.5rem;
+  border-radius: 2px;
+  background: var(--color-primary);
+  vertical-align: -0.12em;
+}
+
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.section-heading-row h2 {
+  margin: 0.5rem 0;
+}
+
+.hint,
+.status-message {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.info-note {
+  background: var(--color-info-bg);
+  border-left: 4px solid var(--color-primary);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+}
+
+.empty-message {
+  border: 2px dashed var(--color-border-strong);
+  border-radius: 8px;
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  margin: 0.5rem 0;
+}
+
+.alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.alert p {
+  margin: 0;
+}
+
+.alert h2 {
+  margin: 0;
+  width: 100%;
+}
+
+.alert-error {
+  background: var(--color-error-bg);
+  border: 2px solid var(--color-error-border);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--color-badge-inactive-bg);
+  color: var(--color-badge-inactive-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.badge-problem {
+  background: var(--color-error-border);
+  color: var(--color-on-error);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-active {
+  background: var(--color-badge-active-bg);
+  color: var(--color-badge-active-text);
+}
+
+.status-inactive {
+  background: var(--color-badge-inactive-bg);
+  color: var(--color-badge-inactive-text);
+}
+
+.text-link {
+  color: var(--color-link);
+  font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.button-secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: var(--color-surface-alt);
+}
+
+.button-danger {
+  background: var(--color-surface);
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.button-danger:hover:not(:disabled) {
+  background: var(--color-error-bg);
+}
+
+.button-start {
+  background: var(--color-start);
+  color: var(--color-on-start);
+}
+
+.button-start:hover:not(:disabled) {
+  background: var(--color-start-hover);
+}
+
+.button-stop {
+  background: var(--color-stop);
+  color: var(--color-on-stop);
+}
+
+.button-stop:hover:not(:disabled) {
+  background: var(--color-stop-hover);
+}
+
+.button-wide {
+  width: 100%;
+}
+
+.button-small {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.9375rem;
+}
+
+.button-icon {
+  min-width: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 1.2rem;
+}
+
+/* ---------- Forms ---------- */
+
+.field {
+  min-width: 0;
+}
+
+.field-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 2px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+/* Firefox lowers the placeholder opacity by default, which would reduce its contrast. */
+.input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--color-error-border);
+}
+
+.input:disabled {
+  opacity: 0.6;
+}
+
+.field-error {
+  color: var(--color-error-text);
+  font-weight: 600;
+  margin: 0.5rem 0 0;
+}
+
+.inline-form:not(.panel) {
+  margin: 0;
+}
+
+.inline-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.inline-form-row .input {
+  flex: 1 1 12rem;
+  width: auto;
+}
+
+.inline-form-row .button {
+  flex: 0 0 auto;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.radio-group.compact {
+  border: 0;
+  padding: 0;
+  margin: 0.75rem 0;
+}
+
+.radio-group.compact legend {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.radio-group label,
+.radio-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  cursor: pointer;
+}
+
+.radio-group input[type='radio'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.15rem 0 0;
+  flex: 0 0 auto;
+  accent-color: var(--color-primary);
+}
+
+.option-description {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Tags ---------- */
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--color-tag-border);
+  border-radius: 999px;
+  background: var(--color-tag-bg);
+  color: var(--color-tag-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+button.tag {
+  min-height: 2.25rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.tag:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.tag-suggestion {
+  border-style: dashed;
+}
+
+.tag-toggle.is-selected {
+  background: var(--color-tag-selected-bg);
+  border-color: var(--color-tag-selected-bg);
+  color: var(--color-tag-selected-text);
+}
+
+.tag-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9rem;
+  min-height: 1.9rem;
+  margin-right: -0.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tag-remove:hover {
+  background: var(--color-surface-alt);
+}
+
+.tag-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.tag-suggestions .hint {
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- Tasks view ---------- */
+
+.tasks-toolbar {
+  display: grid;
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.add-task-bar .inline-form-row .input {
+  flex-basis: 16rem;
+}
+
+.filter-bar-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.filter-status {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+.filter-bar-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.radio-group.inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+  margin: 0;
+}
+
+.radio-group.inline legend {
+  float: none;
+  width: auto;
+  margin: 0;
+}
+
+/*
+ * Task rows. The list is a size container, so the layout of each row
+ * follows the width that is actually available (with or without the sidebar).
+ */
+.task-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  container-type: inline-size;
+}
+
+.task-row {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-left: 6px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-surface);
+}
+
+.task-row[draggable='true'] {
+  cursor: grab;
+}
+
+.task-row.is-active {
+  border-color: var(--color-active-border);
+  border-left-color: var(--color-active-border);
+  background: var(--color-active-bg);
+}
+
+.task-row.is-dragged {
+  opacity: 0.5;
+}
+
+.task-row.is-drop-target {
+  outline: 3px dashed var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Narrow rows: information first, then the time, then the buttons. */
+.task-row-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'info info'
+    'time time'
+    'toggle actions';
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.drag-handle {
+  display: none;
+  grid-area: handle;
+  color: var(--color-text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.task-row-info {
+  grid-area: info;
+  min-width: 0;
+}
+
+.task-row-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.task-name {
+  margin: 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.task-row .tag-list {
+  gap: 0.3rem;
+}
+
+.task-row .tag {
+  font-size: 0.875rem;
+  padding: 0.05rem 0.55rem;
+}
+
+.task-row .no-tags {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+.task-time-info {
+  grid-area: time;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.task-timer {
+  display: block;
+  color: var(--color-text);
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.task-last-active {
+  display: block;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.task-toggle {
+  grid-area: toggle;
+  width: 100%;
+}
+
+.task-row-actions {
+  grid-area: actions;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.reorder-buttons {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.task-row-actions .button-icon {
+  min-width: 2.5rem;
+}
+
+/* Medium rows: information on its own line, the time and the buttons below it. */
+@container (min-width: 520px) {
+  .task-row-main {
+    grid-template-columns: minmax(0, 1fr) 8rem auto;
+    grid-template-areas:
+      'info info info'
+      'time toggle actions';
+  }
+}
+
+/* Wide rows: everything on one line, with a drag handle at the start. */
+@container (min-width: 760px) {
+  .task-row-main {
+    grid-template-columns: auto minmax(0, 1fr) 11rem 8rem auto;
+    grid-template-areas: 'handle info time toggle actions';
+    gap: 0.5rem 1rem;
+  }
+
+  .drag-handle {
+    display: block;
+  }
+}
+
+.task-edit-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--color-border-strong);
+}
+
+.task-edit-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+@container (min-width: 760px) {
+  .task-edit-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-left: 2.25rem;
+  }
+
+  .task-edit-footer {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Tables ---------- */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.data-table thead th {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  border-bottom: 2px solid var(--color-border-strong);
+}
+
+.data-table tbody th {
+  font-weight: 600;
+}
+
+.data-table tfoot th,
+.data-table tfoot td {
+  font-weight: 700;
+  border-top: 2px solid var(--color-border-strong);
+  border-bottom: 0;
+}
+
+.data-table .numeric {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-subtext {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  white-space: normal;
+}
+
+/* ---------- Summary, intervals, and chart views ---------- */
+
+.controls-grid,
+.summary-grid,
+.settings-grid,
+.about-grid {
+  display: grid;
+  gap: 0 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.period-inputs {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.interval-rows {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interval-row {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+
+.interval-row.is-new {
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+}
+
+.interval-row.has-problem {
+  border-color: var(--color-error-border);
+  border-left-width: 8px;
+  background: var(--color-error-bg);
+}
+
+.interval-row-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.interval-row-fields {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+}
+
+.interval-row-fields > .button {
+  justify-self: start;
+}
+
+.ongoing-text {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.problem-list {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-error-text);
+  font-weight: 600;
+}
+
+.editor-actions {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.stat-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.stat-list div {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: var(--color-surface-alt);
+}
+
+.stat-list dt {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.stat-list dd {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.chart-figure {
+  margin: 0;
+}
+
+.bar-chart {
+  width: 100%;
+  overflow: hidden;
+}
+
+.bar-chart svg {
+  display: block;
+}
+
+.chart-bar {
+  fill: var(--color-chart-bar);
+}
+
+.chart-bar:hover {
+  fill: var(--color-chart-bar-hover);
+}
+
+.chart-grid-line {
+  stroke: var(--color-chart-grid);
+  stroke-width: 1;
+}
+
+.chart-axis-line {
+  stroke: var(--color-border-strong);
+  stroke-width: 2;
+}
+
+.chart-label {
+  fill: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.chart-axis-title {
+  fill: var(--color-text);
+  font-weight: 600;
+}
+
+.chart-value-label {
+  fill: var(--color-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  /* An outline in the background color keeps the value readable on top of the grid lines. */
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.chart-data {
+  margin-top: 1rem;
+}
+
+.chart-data summary {
+  padding: 0.5rem 0;
+  color: var(--color-link);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- About view ---------- */
+
+.info-list {
+  margin: 0;
+}
+
+.info-list div {
+  margin-bottom: 0.75rem;
+}
+
+.info-list dt {
+  font-weight: 700;
+}
+
+.info-list dd {
+  margin: 0;
+}
+
+/* Plain bullet lists inside panels (lists with a class have their own styles). */
+.panel ul:not([class]) {
+  padding-left: 1.25rem;
+}
+
+.panel ul:not([class]) li + li {
+  margin-top: 0.35rem;
+}
+
+/* ---------- Dialog ---------- */
+
+.dialog {
+  width: min(32rem, calc(100vw - 2rem));
+  padding: 1.25rem;
+  border: 2px solid var(--color-border-strong);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* A fixed color is used because ::backdrop does not inherit custom properties in all browsers. */
+.dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+.dialog-title {
+  margin: 0 0 0.75rem;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* ---------- Responsive layout ---------- */
+
+/* Narrow screens: show table rows as stacked blocks. */
+@media (max-width: 640px) {
+  .responsive-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .responsive-table tr {
+    display: block;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-border-strong);
+  }
+
+  .responsive-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.35rem 0;
+    border-bottom: 0;
+    text-align: right;
+  }
+
+  .responsive-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .responsive-table td .table-subtext {
+    text-align: right;
+  }
+}
+
+/* Wider screens: use the extra space with multi-column layouts. */
+@media (min-width: 720px) {
+  .interval-row-fields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+
+  .settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .controls-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .usage-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.5rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Wide screens: the navigation becomes a fixed sidebar on the left. */
+@media (min-width: 960px) {
+  /* The page background also continues the sidebar color, so that no light
+     strip shows under the sidebar if a browser still bounces past the ends of the page. */
+  html {
+    background: linear-gradient(to right, var(--color-sidebar-bg) 15rem, var(--color-bg) 15rem);
+  }
+
+  .app-shell {
+    flex-direction: row;
+  }
+
+  .app-sidebar {
+    position: sticky;
+    top: 0;
+    flex: 0 0 15rem;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 1.75rem;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 1.5rem 1rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .app-tagline {
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  .app-sidebar-footer {
+    display: block;
+    margin-top: auto;
+  }
+
+  .nav-list {
+    flex-direction: column;
+  }
+
+  .nav-link {
+    padding: 0.6rem 0.85rem;
+  }
+
+  .content-inner {
+    padding: 0 2rem;
+  }
+}
