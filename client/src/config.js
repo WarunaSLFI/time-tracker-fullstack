@@ -2,10 +2,10 @@
  * Application-wide configuration values.
  */
 
-/** Base URL of the provided REST API server (the server listens on port 3010). */
-export const API_BASE_URL = 'http://127.0.0.1:3010';
+/** Base URL of the REST API. Set VITE_API_URL in .env; defaults to the local server. */
+export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3010';
 
-/** ID of the single options record used by the application (see the server README). */
+/** ID of the single options record used by the application. */
 export const OPTIONS_ID = 1;
 
 /** Maximum lengths for user-entered names. */
