@@ -1,5 +1,5 @@
 /**
- * Thin wrapper around the REST API provided by the course server.
+ * Thin wrapper around the Time Tracker REST API.
  * Every function returns a promise that resolves with the parsed JSON
  * response, or rejects with an Error describing what went wrong.
  */
