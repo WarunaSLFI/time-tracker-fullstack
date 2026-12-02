@@ -6,6 +6,9 @@ A full-stack web app for tracking where your time goes. Create tasks, group
 them with tags, start and stop timers, and see your time per task, per tag and
 per day.
 
+**Live demo:** https://time-tracker-fullstack-production.up.railway.app
+<sub>Hosted on Railway. The app sleeps when nobody is using it, so the first load can take a few seconds.</sub>
+
 ![Tasks view](docs/screenshots/tasks.png)
 
 ## Features
@@ -30,7 +33,7 @@ per day.
 | Server   | Node.js, Express 5, zod validation                    |
 | Database | PostgreSQL 17 (`pg`, parameterized SQL)               |
 | Tests    | Jest + Supertest (36 API tests, separate test DB)     |
-| DevOps   | Docker, Docker Compose, GitHub Actions CI             |
+| DevOps   | Docker, Docker Compose, GitHub Actions CI, Railway    |
 
 ## Architecture
 
@@ -89,6 +92,14 @@ npm test                      # or: npm run test:coverage
 
 Tests run against a separate `time_tracker_test` database, which is reset
 before every test.
+
+## Deployment
+
+The app runs on Railway as **one container** (root `Dockerfile`): the Express
+server serves the API under `/api` and the built React app from the same
+origin. A managed PostgreSQL database is attached through `DATABASE_URL`.
+On start, `scripts/db-setup.js` creates the tables only if the database is
+empty, so redeploys never wipe data.
 
 ## Background
 
