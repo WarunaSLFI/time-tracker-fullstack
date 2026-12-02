@@ -23,8 +23,8 @@ export function DataGate({ children }) {
         <h2 id="load-error-title">Could not load the data</h2>
         <p>{loadError}</p>
         <p>
-          Make sure that the provided server is running at <code>{API_BASE_URL}</code> (start it with{' '}
-          <code>node server.js</code> in the server directory), then try again.
+          Make sure that the server is running at <code>{API_BASE_URL}</code> (start it with{' '}
+          <code>npm run dev</code> in the server directory), then try again.
         </p>
         <button type="button" className="button button-primary" onClick={reload}>
           Try again

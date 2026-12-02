@@ -3,19 +3,12 @@
  */
 
 /**
- * Normalizes a user-entered name: trims it, collapses repeated whitespace,
- * and replaces straight apostrophes (') with typographic ones (’).
- *
- * The apostrophe replacement is needed because the provided server builds its
- * SQL queries by inserting the received values inside single quotes, so a
- * straight apostrophe in a name would make the request fail.
- * The typographic apostrophe looks the same to the user and is stored safely.
+ * Normalizes a user-entered name: trims it and collapses repeated whitespace.
  */
 export function normalizeName(name) {
   return String(name ?? '')
     .replace(/\s+/g, ' ')
-    .trim()
-    .replaceAll("'", '’');
+    .trim();
 }
 
 /**

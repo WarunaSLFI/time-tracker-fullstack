@@ -112,15 +112,10 @@ export function AboutView() {
           </h2>
           <ul>
             <li>
-              All data (tasks, tags, activation and deactivation times, and settings) is stored on the provided server
-              at <code>{API_BASE_URL}</code>. Every change is saved automatically. Start the server with{' '}
-              <code>node server.js</code> before using the application.
+              All data (tasks, tags, activation and deactivation times, and settings) is stored in a PostgreSQL
+              database through the REST API at <code>{API_BASE_URL}</code>. Every change is saved automatically.
             </li>
             <li>All times are shown and stored in the local time of your computer.</li>
-            <li>
-              Straight apostrophes (') in names are saved as typographic apostrophes (’), because the provided server
-              cannot store straight apostrophes.
-            </li>
           </ul>
         </section>
 

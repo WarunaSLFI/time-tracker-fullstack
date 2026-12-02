@@ -500,7 +500,7 @@ legend + * {
 .badge {
   display: inline-block;
   padding: 0.1rem 0.5rem;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--color-badge-inactive-bg);
   color: var(--color-badge-inactive-text);
   font-size: 0.8125rem;
@@ -515,7 +515,7 @@ legend + * {
 .status-badge {
   display: inline-block;
   padding: 0.15rem 0.6rem;
-  border-radius: 999px;
+  border-radius: 4px;
   font-size: 0.875rem;
   font-weight: 700;
   white-space: nowrap;
@@ -739,7 +739,7 @@ legend + * {
   gap: 0.2rem;
   padding: 0.2rem 0.65rem;
   border: 1px solid var(--color-tag-border);
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--color-tag-bg);
   color: var(--color-tag-text);
   font-size: 0.9375rem;
@@ -778,7 +778,7 @@ button.tag:hover:not(:disabled) {
   margin-right: -0.4rem;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 4px;
   background: transparent;
   color: inherit;
   font: inherit;
