@@ -1,6 +1,6 @@
 /**
- * About view: information about the application, its author, how to use it,
- * the technologies and third-party software used, and the use of AI tools.
+ * About view: information about the application, its author, how to use it
+ * and the technologies and third-party software used.
  */
 import { API_BASE_URL } from '../config.js';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
@@ -43,15 +43,6 @@ export function AboutView() {
               <dd>1.0.0 (October 2026)</dd>
             </div>
           </dl>
-        </section>
-
-        <section className="panel" aria-labelledby="about-ai">
-          <h2 id="about-ai" className="panel-title">
-            Use of AI tools
-          </h2>
-          <p>
-            The details are documented in the <code>implemented.md</code> file.
-          </p>
         </section>
       </div>
 

@@ -31,7 +31,7 @@ Other scripts: `npm run build` (production build), `npm run lint` (Oxlint).
 | Intervals | Activity intervals of a task over a period; editing of the intervals.     |
 | Chart     | Bar chart of the daily active time of a task.                             |
 | Settings  | Theme and mode (default / alternative), stored on the server.             |
-| About     | Information about the application, its author, usage, and AI tool usage.  |
+| About     | Information about the application, its author, and its usage.             |
 
 ## Project structure
 
