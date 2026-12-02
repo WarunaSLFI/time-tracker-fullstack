@@ -39,4 +39,4 @@ server. This project replaces that server with my own backend and database.
 - [x] Phase 9: tests
 - [x] Phase 10: Docker
 - [x] Phase 11: CI
-- [ ] Phase 12: README + deploy
+- [x] Phase 12: README (deploy next)
