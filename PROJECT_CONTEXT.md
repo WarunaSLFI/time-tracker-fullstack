@@ -32,7 +32,7 @@ server. This project replaces that server with my own backend and database.
 - [x] Phase 2: hello server
 - [x] Phase 3: database
 - [x] Phase 4: tasks API
-- [ ] Phase 5: tags + options API
+- [x] Phase 5: tags + options API
 - [ ] Phase 6: timestamps API
 - [ ] Phase 7: connect client
 - [ ] Phase 8: validation + errors
