@@ -6,8 +6,12 @@ import dotenv from 'dotenv';
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 dotenv.config({ path: path.join(rootDir, '.env'), quiet: true });
 
+const nodeEnv = process.env.NODE_ENV || 'development';
+
 export const config = {
   port: Number(process.env.PORT) || 3010,
+  // Tests use their own database so they never touch real data.
+  databaseUrl: nodeEnv === 'test' ? process.env.TEST_DATABASE_URL : process.env.DATABASE_URL,
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
-  nodeEnv: process.env.NODE_ENV || 'development',
+  nodeEnv,
 };
