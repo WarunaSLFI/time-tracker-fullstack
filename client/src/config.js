@@ -1,0 +1,29 @@
+/**
+ * Application-wide configuration values.
+ */
+
+/** Base URL of the provided REST API server (the server listens on port 3010). */
+export const API_BASE_URL = 'http://127.0.0.1:3010';
+
+/** ID of the single options record used by the application (see the server README). */
+export const OPTIONS_ID = 1;
+
+/** Maximum lengths for user-entered names. */
+export const MAX_TASK_NAME_LENGTH = 100;
+export const MAX_TAG_NAME_LENGTH = 40;
+
+/** Maximum number of days that can be shown in the bar chart at once. */
+export const MAX_CHART_DAYS = 93;
+
+/** Timestamp types used by the API: 0 = activation (start), 1 = deactivation (end). */
+export const TIMESTAMP_TYPE = Object.freeze({
+  START: 0,
+  END: 1,
+});
+
+/** Themes supported by the application. The value is what is stored via the API. */
+export const THEMES = Object.freeze([
+  { value: 'default', label: 'Light (default)' },
+  { value: 'dark', label: 'Dark' },
+  { value: 'contrast', label: 'High contrast' },
+]);
