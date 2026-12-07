@@ -1,0 +1,17 @@
+import { useEffect, useState } from 'react';
+
+/**
+ * Returns the current time (milliseconds since the epoch) and refreshes it
+ * at the given interval, so that running timers and ongoing activity
+ * intervals stay up to date on the screen.
+ */
+export function useNow(intervalMs = 1000): number {
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    const timerId = setInterval(() => setNow(Date.now()), intervalMs);
+    return () => clearInterval(timerId);
+  }, [intervalMs]);
+
+  return now;
+}

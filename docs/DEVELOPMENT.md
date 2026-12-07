@@ -10,9 +10,9 @@ The React client started as my frontend for the TAMK course
 server. This project replaces that server with my own backend and database.
 
 ## Stack
-- Client: React 19, React Router, Vite (`/client`)
+- Client: React 19, TypeScript (strict), React Router, Vite (`/client`)
 - Server: Node.js, Express 5, PostgreSQL with `pg` (`/server`)
-- Tests: Jest + Supertest
+- Tests: Jest + Supertest for the API, Vitest + Testing Library for the client
 - Tooling: Docker Compose, GitHub Actions
 
 ## Key decisions
@@ -47,3 +47,4 @@ server. This project replaces that server with my own backend and database.
 - [x] Phase 11: CI
 - [x] Phase 12: README + deploy (Railway, project "portfolio")
 - [x] Phase 13: tags join table + migrations
+- [x] Phase 14: TypeScript client + client tests

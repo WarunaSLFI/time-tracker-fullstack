@@ -1,8 +1,9 @@
 # Time Tracker
 
-A React single-page application (created with Vite) for recording the time spent on
-different activities (tasks) and analysing the time usage. The application is the
-frontend part of the course assignment of *5G00DM05-3012 Full Stack Web Development* (TAMK).
+A React single-page application (created with Vite and written in TypeScript) for
+recording the time spent on different activities (tasks) and analysing the time usage.
+The application is the frontend part of the course assignment of
+*5G00DM05-3012 Full Stack Web Development* (TAMK).
 
 Author: Waruna Bandara Rathnamalala
 
@@ -19,7 +20,9 @@ Author: Waruna Bandara Rathnamalala
 
 3. Open the address printed by Vite (by default http://localhost:5173).
 
-Other scripts: `npm run build` (production build), `npm run lint` (Oxlint).
+Other scripts: `npm run build` (type check and production build), `npm run lint` (Oxlint),
+`npm run typecheck` (TypeScript), `npm test` (Vitest and Testing Library), and
+`npm run test:watch` (reruns the tests on changes).
 
 ## Views
 
@@ -43,7 +46,9 @@ src/
   hooks/        Custom React hooks
   utils/        Time, interval, tag, and text helpers
   views/        One component per view
-  config.js     Configuration values (API address, limits, themes)
+  test/         Test setup and helpers (the tests are next to the code: *.test.ts, *.test.tsx)
+  config.ts     Configuration values (API address, limits, themes)
+  types.ts      Types of the API records and of the application data
   index.css     All styles, including the themes
 ```
 
