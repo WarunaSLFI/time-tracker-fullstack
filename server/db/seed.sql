@@ -7,11 +7,17 @@ INSERT INTO tags (name) VALUES
   ('coding'),
   ('health');
 
-INSERT INTO tasks (name, tags) VALUES
-  ('Study React', '1,3'),
-  ('Side project', '3'),
-  ('Delivery shift', '2'),
-  ('Gym', '4');
+INSERT INTO tasks (name) VALUES
+  ('Study React'),
+  ('Side project'),
+  ('Delivery shift'),
+  ('Gym');
+
+INSERT INTO task_tags (task_id, tag_id, position) VALUES
+  (1, 1, 0), (1, 3, 1),
+  (2, 3, 0),
+  (3, 2, 0),
+  (4, 4, 0);
 
 -- base = the current hour, e.g. 20:00 today
 WITH base AS (SELECT date_trunc('hour', LOCALTIMESTAMP) AS t)

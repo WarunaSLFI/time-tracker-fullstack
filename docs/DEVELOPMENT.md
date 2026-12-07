@@ -1,4 +1,4 @@
-# Project context
+# Development notes
 
 ## What this is
 A full-stack time tracker. Users create tasks and tags, start and stop timers,
@@ -18,8 +18,14 @@ server. This project replaces that server with my own backend and database.
 ## Key decisions
 - The server keeps the same API contract as the course server, so the client
   works unchanged. Contract: `docs/API.md`.
-- `tasks.tags` stays a comma-separated string (`"1,4"`) to match the client.
-  A join table would be cleaner; possible later improvement.
+- Tags are stored in a `task_tags` join table with foreign keys, so a task
+  can't point to a tag that doesn't exist, and deleting a tag removes it from
+  every task. The API still sends them as a comma-separated string (`"1,4"`),
+  so the client did not have to change.
+- Schema changes to existing databases are plain SQL files in
+  `server/db/migrations`. `server/src/db/migrate.js` runs each one once, in a
+  transaction, and records it in `schema_migrations`. `server/db/schema.sql`
+  is always the full current schema, for new databases and the tests.
 - All SQL is parameterized. Secrets live only in `.env`.
 
 ## Workflow
@@ -40,3 +46,4 @@ server. This project replaces that server with my own backend and database.
 - [x] Phase 10: Docker
 - [x] Phase 11: CI
 - [x] Phase 12: README + deploy (Railway, project "portfolio")
+- [x] Phase 13: tags join table + migrations

@@ -15,8 +15,13 @@ so the client works without changes.
 | ----------------- | ------- | ---------------------------------------- |
 | `id`              | integer | Set by the server                        |
 | `name`            | string  | Required, 1–100 characters               |
-| `tags`            | string  | Comma-separated tag ids, e.g. `"1,4"`    |
+| `tags`            | string  | Comma-separated tag ids, e.g. `"1,4"`. See below. |
 | `additional_data` | string  | Optional, defaults to `""`               |
+
+Each id in `tags` must be an existing tag, otherwise the request fails with
+`400 { "error": "Unknown tag id: 9" }` and nothing is saved. Repeated ids are
+dropped and the order is kept, so `"3,1,3"` is saved as `"3,1"`. When a tag is
+deleted, it is also removed from every task.
 
 ### Tag
 
