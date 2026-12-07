@@ -9,6 +9,9 @@ per day.
 **Live demo:** https://time-tracker-fullstack-production.up.railway.app
 <sub>Hosted on Railway. The app sleeps when nobody is using it, so the first load can take a few seconds.</sub>
 
+<p align="center"><img src="docs/demo.gif" alt="Starting a task timer, filtering by tag, the summary of active time per task and tag, and the daily chart." width="720"></p>
+<p align="center"><em>Start a timer, filter by tag, then see time per task, per tag and per day.</em></p>
+
 ![Tasks view](docs/screenshots/tasks.png)
 
 ## Features
