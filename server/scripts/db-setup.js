@@ -1,9 +1,11 @@
 // Safe database setup for deployments.
-// Creates the tables and sample data ONLY if the database is still empty.
+// An empty database gets the tables and sample data.
+// An existing one only gets the migrations it has not run yet (db/migrations).
 // Unlike db-init.js, it never deletes existing data.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runMigrations } from '../src/db/migrate.js';
 import { pool } from '../src/db/pool.js';
 
 const dbDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../db');
@@ -11,7 +13,8 @@ const dbDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../db'
 try {
   const { rows } = await pool.query("SELECT to_regclass('public.tasks') AS table_name");
   if (rows[0].table_name) {
-    console.log('Database already set up, nothing to do.');
+    const applied = await runMigrations(pool);
+    console.log(applied.length ? `Applied migrations: ${applied.join(', ')}` : 'Database up to date, nothing to do.');
   } else {
     for (const name of ['schema.sql', 'seed.sql']) {
       await pool.query(await fs.readFile(path.join(dbDir, name), 'utf8'));

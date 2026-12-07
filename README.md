@@ -35,7 +35,7 @@ per day.
 | Client   | React 19, React Router, Vite                          |
 | Server   | Node.js, Express 5, zod validation                    |
 | Database | PostgreSQL 17 (`pg`, parameterized SQL)               |
-| Tests    | Jest + Supertest (36 API tests, separate test DB)     |
+| Tests    | Jest + Supertest (46 API tests, separate test DB)     |
 | DevOps   | Docker, Docker Compose, GitHub Actions CI, Railway    |
 
 ## Architecture
@@ -57,6 +57,21 @@ server/src/
 ```
 
 The full API is documented in [docs/API.md](docs/API.md).
+
+### Database
+
+| Table        | What it holds                                                  |
+| ------------ | -------------------------------------------------------------- |
+| `tasks`      | Tasks                                                          |
+| `tags`       | Tags                                                           |
+| `task_tags`  | Which tags each task has (join table, keeps the order)         |
+| `timestamps` | One row per start or stop of a task                            |
+| `options`    | App settings                                                   |
+
+Foreign keys keep the data clean: deleting a task deletes its timestamps and
+tag links, and deleting a tag removes it from every task. Changes to an
+existing database are SQL files in `server/db/migrations`, applied once each
+and recorded in `schema_migrations`. More notes: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Run it
 
@@ -101,8 +116,9 @@ before every test.
 The app runs on Railway as **one container** (root `Dockerfile`): the Express
 server serves the API under `/api` and the built React app from the same
 origin. A managed PostgreSQL database is attached through `DATABASE_URL`.
-On start, `scripts/db-setup.js` creates the tables only if the database is
-empty, so redeploys never wipe data.
+On start, `scripts/db-setup.js` creates the tables and sample data if the
+database is empty. Otherwise it only runs the migrations that database has not
+had yet, so redeploys never wipe data.
 
 ## Background
 
