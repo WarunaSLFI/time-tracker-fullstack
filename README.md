@@ -32,10 +32,11 @@ per day.
 
 | Part     | Tech                                                  |
 | -------- | ----------------------------------------------------- |
-| Client   | React 19, React Router, Vite                          |
+| Client   | React 19, TypeScript, React Router, Vite              |
 | Server   | Node.js, Express 5, zod validation                    |
 | Database | PostgreSQL 17 (`pg`, parameterized SQL)               |
 | Tests    | Jest + Supertest (46 API tests, separate test DB)     |
+|          | Vitest + Testing Library (55 client tests)            |
 | DevOps   | Docker, Docker Compose, GitHub Actions CI, Railway    |
 
 ## Architecture
@@ -108,8 +109,17 @@ cd server
 npm test                      # or: npm run test:coverage
 ```
 
-Tests run against a separate `time_tracker_test` database, which is reset
-before every test.
+Server tests run against a separate `time_tracker_test` database, which is
+reset before every test.
+
+```bash
+cd client
+npm test                      # or: npm run test:watch
+npm run typecheck             # TypeScript check
+```
+
+Client tests use Vitest and Testing Library in jsdom, so they need no server
+or database.
 
 ## Deployment
 
